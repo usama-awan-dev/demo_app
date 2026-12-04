@@ -1,0 +1,17 @@
+
+<div class="category-form-container">
+
+  <%= form_for @category do |form| %>
+
+    <div class="form-group">
+      <%= form.label :name, "Category Name" %>
+      <%= form.text_field :name, placeholder: "Enter category name..." %>
+    </div>
+
+    <div class="form-submit">
+      <%= form.submit "Create Category" %>
+    </div>
+
+  <% end %>
+
+</div>

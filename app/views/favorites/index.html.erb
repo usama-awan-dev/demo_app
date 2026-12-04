@@ -1,0 +1,29 @@
+<h1>My Wishlist</h1>
+
+<% if @products.any? %>
+
+  <% @products.each do |product| %>
+
+    <div class="product-card">
+
+      <h3><%= product.name %></h3>
+
+      <% if product.image.attached? %>
+        <%= image_tag product.image, width: 120 %>
+      <% end %>
+
+      <p>
+        Category: <%= product.category&.name || "Uncategorized" %>
+      </p>
+
+      <%= link_to "View Product", product_path(product) %>
+
+    </div>
+
+  <% end %>
+
+<% else %>
+
+  <p>Your wishlist is empty.</p>
+
+<% end %>

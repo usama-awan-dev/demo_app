@@ -1,0 +1,45 @@
+
+<div class="products-container">
+
+  <div class="products-header">
+    <h1>My Products</h1>
+
+    <%= link_to "Create New Product", new_product_path, class: "create-product-button" %>
+  </div>
+
+  <table class="products-table">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= product.price %></td>
+          <td>
+          <% if product.image.attached? %>
+          <%= image_tag product.image,
+           alt: product.name,
+          class: "index-product-image" %>
+          <% else %>
+          No image
+          <% end %>
+       </td>
+
+          <td class="product-actions">
+            <%= link_to "Show", product_path(product), class: "show-button" %>
+            <%= link_to "Edit", edit_product_path(product), class: "edit-button" %>
+            <%= button_to "Delete", product_path(product), method: :delete, class: "delete-button" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+</div>

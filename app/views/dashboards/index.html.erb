@@ -1,0 +1,106 @@
+
+<div class="dashboard-container">
+
+  <div class="welcome-section">
+    <h1>Welcome to Our Store!</h1>
+
+    <p class="dashboard-subtitle">
+      Discover amazing products from our sellers.
+    </p>
+
+    <% if current_user.admin? || current_user.seller? %>
+      <div class="create-product-button">
+        <%= link_to "Create Product", new_product_path %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Search Form -->
+  <div class="search-section">
+    <%= form_with url: root_path, method: :get do |form| %>
+
+      <%= form.text_field :search,
+          placeholder: "Search products..." %>
+
+      <%= form.collection_select :category_id,
+          Category.all,
+          :id,
+          :name,
+          { include_blank: "All Categories" } %>
+
+      <%= form.select :sort,
+          [
+            ["Newest First", "newest"],
+            ["Oldest First", "oldest"],
+            ["Name A-Z", "name_asc"],
+            ["Name Z-A", "name_desc"]
+          ],
+          { include_blank: "Sort Products" } %>
+
+      <%= form.submit "Search" %>
+
+    <% end %>
+  </div>
+
+  <!-- Search Results / All Products -->
+  <h2>Explore Our Products</h2>
+
+  <% if @products.present? %>
+
+    <div class="products-grid">
+
+      <% @products.each do |product| %>
+
+        <div class="product-card">
+
+          <div class="product-card-content">
+            <h3><%= product.name %></h3>
+            <h3><%= product.price %></h3>
+
+            <p class="product-category">
+              Category:
+              <%= product.category&.name || "Uncategorized" %>
+            </p>
+          </div>
+
+          <div class="product-actions">
+
+            <%= link_to "View Product",
+                product_path(product),
+                class: "view-button" %>
+
+            <% favorite = current_user.favorites.find_by(product: product) %>
+
+            <% if favorite %>
+
+              <%= button_to "♥ Remove from Wishlist",
+                  favorite_path(favorite),
+                  method: :delete %>
+
+            <% else %>
+
+              <%= button_to "♡ Add to Wishlist",
+                  favorites_path(product_id: product.id),
+                  method: :post %>
+
+            <% end %>
+
+          </div>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+  <% elsif params[:search].present? %>
+
+    <p class="empty-message">No products found.</p>
+
+  <% else %>
+
+    <p class="empty-message">No products available yet.</p>
+
+  <% end %>
+
+</div>

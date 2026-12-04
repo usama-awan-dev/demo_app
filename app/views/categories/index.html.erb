@@ -1,0 +1,32 @@
+
+<div class="categories-container">
+
+  <div class="categories-header">
+    <h1>My Categories</h1>
+
+    <%= link_to "Create New Category", new_category_path, class: "create-category-button" %>
+  </div>
+
+  <table class="categories-table">
+    <thead>
+      <tr>
+        <th>Category Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr>
+          <td><%= category.name %></td>
+          <td class="category-actions">
+            <%= link_to "Show", category_path(category), class: "show-button" %>
+            <%= link_to "Edit", edit_category_path(category), class: "edit-button" %>
+            <%= button_to "Delete", category_path(category), method: :delete, class: "delete-button" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+</div>

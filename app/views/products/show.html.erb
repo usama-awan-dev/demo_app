@@ -1,0 +1,145 @@
+<div class="product-details-container">
+
+  <h1>Product Details</h1>
+
+  <!-- Product Name -->
+  <div class="product-info">
+    <h3>Product Name</h3>
+    <p><%= @product.name %></p>
+  </div>
+
+  <!-- Product Image -->
+  <% if @product.image.attached? %>
+    <div class="product-image">
+      <%= image_tag @product.image, alt: @product.name %>
+    </div>
+  <% end %>
+
+  <!-- Product Price -->
+  <div class="product-info">
+    <h3>Product Price</h3>
+    <p><%= @product.price %></p>
+  </div>
+
+  <!-- Add to Cart Section -->
+  <div class="add-to-cart-section">
+
+    <%= form_with url: cart_items_path, method: :post do |f| %>
+
+      <%= f.hidden_field :product_id, value: @product.id %>
+
+      <%= f.label :quantity, "Select Quantity",
+          class: "quantity-label" %>
+
+      <div class="quantity-selector">
+
+        <button type="button"
+                class="quantity-btn"
+                onclick="changeQuantity(-1)">
+          −
+        </button>
+
+        <%= f.number_field :quantity,
+            value: 1,
+            min: 1,
+            id: "product-quantity",
+            class: "quantity-input" %>
+
+        <button type="button"
+                class="quantity-btn"
+                onclick="changeQuantity(1)">
+          +
+        </button>
+
+      </div>
+
+      <%= f.submit "🛒 Add to Cart",
+          class: "add-to-cart-button" %>
+
+    <% end %>
+
+  </div>
+
+  <!-- Seller Information -->
+  <div class="product-info">
+    <h3>Seller</h3>
+
+    <p>
+      <%= @product.user.first_name %>
+      <%= @product.user.last_name %>
+    </p>
+  </div>
+
+  <!-- Add Review Section -->
+  <div class="add-review-section">
+    <h2>Add a Review</h2>
+
+    <%= render "reviews/form" %>
+  </div>
+
+  <!-- Customer Reviews -->
+  <div class="all-reviews-section">
+
+    <h2>Customer Reviews</h2>
+
+    <p class="review-count">
+      Total reviews: <%= @product.reviews.count %>
+    </p>
+
+    <% if @product.reviews.any? %>
+
+      <% @product.reviews.each do |review| %>
+
+        <% if review.name.present? %>
+
+          <div class="review-card">
+            <p><strong>Review:</strong></p>
+            <p><%= review.name %></p>
+          </div>
+
+        <% end %>
+
+      <% end %>
+
+    <% else %>
+
+      <p class="no-reviews">
+        No reviews yet. Be the first to review this product!
+      </p>
+
+    <% end %>
+
+  </div>
+
+  <!-- Page Actions -->
+  <div class="product-details-actions">
+
+    <%= link_to "Back to Products",
+        products_path,
+        class: "back-button" %>
+
+    <%= link_to "Edit Product",
+        edit_product_path(@product),
+        class: "edit-button" %>
+
+  </div>
+
+</div>
+
+<!-- Quantity JavaScript -->
+<script>
+  function changeQuantity(amount) {
+
+    const input = document.getElementById("product-quantity");
+
+    let quantity = parseInt(input.value) || 1;
+
+    quantity += amount;
+
+    if (quantity < 1) {
+      quantity = 1;
+    }
+
+    input.value = quantity;
+  }
+</script>

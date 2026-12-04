@@ -1,0 +1,19 @@
+
+<div class="review-form-container">
+
+  <%= form_for @review do |form| %>
+
+    <div class="form-group">
+      <%= form.label :name, "Your Review" %>
+      <%= form.text_area :name, rows: 4, placeholder: "Share your experience with this product..." %>
+    </div>
+
+    <%= form.hidden_field :product_id %>
+
+    <div class="form-submit">
+      <%= form.submit "Submit Review" %>
+    </div>
+
+  <% end %>
+
+</div>

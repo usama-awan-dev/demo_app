@@ -1,0 +1,86 @@
+
+<div class="checkout-container">
+
+  <div class="checkout-header">
+    <h1>Checkout</h1>
+    <p>Review your items before placing your order.</p>
+  </div>
+
+  <div class="checkout-content">
+
+    <div class="checkout-products">
+
+      <h2>Order Summary</h2>
+
+      <% @cart.cart_items.each do |item| %>
+
+        <div class="checkout-item">
+
+          <div class="checkout-item-details">
+            <h3><%= item.product.name %></h3>
+
+            <p>
+              Unit Price:
+              <%= number_to_currency(item.product.price, unit: "£") %>
+            </p>
+
+            <p>
+              Quantity:
+              <strong><%= item.quantity %></strong>
+            </p>
+          </div>
+
+          <div class="checkout-item-subtotal">
+            <span>Subtotal</span>
+            <strong>
+              <%= number_to_currency(item.product.price.to_d * item.quantity, unit: "£") %>
+            </strong>
+          </div>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+    <div class="checkout-summary">
+
+      <h2>Order Total</h2>
+
+      <div class="summary-row">
+        <span>Products</span>
+        <span><%= @cart.cart_items.sum(:quantity) %></span>
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>
+          <%= number_to_currency(@cart.total_price, unit: "£") %>
+        </span>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <strong>
+          <%= number_to_currency(@cart.total_price, unit: "£") %>
+        </strong>
+      </div>
+
+      <div class="place-order-section">
+
+        <%= button_to "Place Order",
+            orders_path,
+            method: :post,
+            class: "place-order-button" %>
+
+      </div>
+
+      <%= link_to "← Back to Shopping Cart",
+          cart_path,
+          class: "back-to-cart" %>
+
+    </div>
+
+  </div>
+
+</div>

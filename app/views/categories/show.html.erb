@@ -1,0 +1,36 @@
+
+<div class="category-details-container">
+
+  <h1>Category Details</h1>
+
+  <div class="category-info">
+    <h3>Category Name</h3>
+    <p><%= @category.name %></p>
+  </div>
+
+  <div class="category-products">
+    <h2>Products in this Category</h2>
+
+    <% if @category.products.any? %>
+
+      <% @category.products.each do |product| %>
+        <% if product.name.present? %>
+          <div class="category-product-card">
+            <%= product.name %>
+          </div>
+        <% end %>
+      <% end %>
+
+    <% else %>
+      <p class="no-products">No products in this category yet.</p>
+    <% end %>
+
+  </div>
+
+  <div class="category-details-actions">
+    <%= link_to "Back to Categories", categories_path, class: "back-button" %>
+
+    <%= link_to "Edit Category", edit_category_path(@category), class: "edit-button" %>
+  </div>
+
+</div>
